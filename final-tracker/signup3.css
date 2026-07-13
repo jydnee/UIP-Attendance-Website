@@ -1,0 +1,522 @@
+/* ===== GLOBAL STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+/* Main body styling with full-screen background image */
+body {
+    background-image: url('signup-bg.png');
+    background-size: cover;       
+    background-position: center;   
+    background-repeat: no-repeat;  
+    overflow: hidden;             
+}
+
+/* ===== BRAND LOGO SECTION ===== */
+.brand {
+    position: absolute;
+    top: 15px; 
+    left: 40px; 
+    display: flex;
+    flex-direction: row;        
+    align-items: center;        
+    z-index: 2;             
+}
+
+/* Brand logo image styling */
+.brand-logo {
+    width: 75px; 
+    height: 75px; 
+    margin-right: 10px;         
+}
+
+/* Brand name text styling */
+.brand-name {
+    color: #014080;            
+    font-size: 20px; 
+    font-weight: 500;           
+}
+
+/* ===== MAIN LAYOUT CONTAINER ===== */
+.container {
+    display: flex;
+    justify-content: space-between;    
+    align-items: flex-start;       
+    width: 100%;
+    height: 100vh;                   
+    position: relative;
+    padding: 50px 100px;           
+}
+
+/* ===== LEFT SIDE: SIGN IN REDIRECT SECTION ===== */
+.form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 60px;
+    margin-top: 100px;
+    width: 50%;                     
+    height: 100%;
+    background: rgba(255, 255, 255, 0);  
+}
+
+/* Welcome title text styling */
+.form-title {
+    position: absolute;
+    width: 100%;
+    color: white;
+    font-size: 2.2vw; 
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 850;
+    top: 200px;
+    left: -20px;
+    text-align: right;
+}
+
+/* Subtitle welcome text styling */
+.welcome-text {
+    position: absolute;
+    width: 100%;
+    color: white;
+    top: 250px;   
+    right: 160px; 
+    font-size: 16px;
+    font-weight: 100;              
+    text-align: right;
+}
+
+/* Sign In redirect button styling */
+.sign-in-btn {
+    background-color: #4E7FB1; 
+    color: #ffffff;                
+    border: 2px solid #ffffff;   
+    padding: 5px 20px;           
+    border-radius: 15px;            
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); 
+    position: absolute; 
+    top: 300px; 
+    right: 180px; 
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap; 
+}
+
+.sign-in-btn:hover {
+    background-color: #1c73ca;
+    color: #ffffff;
+    border: 2px solid #b3b8ca;
+    box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== RIGHT SIDE: ADDRESS FORM ===== */
+.form-box {
+    background: rgba(78, 127, 176, 0.6); 
+    box-shadow: 5px 6px 4px rgba(2, 29, 68, 0.25);
+    padding: 24px; 
+    border-radius: 15px;                   
+    color: white;                           
+    min-width: 375px;                       
+    position: absolute;
+    right: 829px;                          
+    top: 50%;
+    transform: translateY(-50%);         
+}
+
+/* Form title (Sign Up) styling */
+.form-box h2 {
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 750;                      
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===== INPUT GROUPS WITH ICONS ===== */
+.input-group {
+    position: relative;                   
+    margin-bottom: 15px;                   
+    font-size: 13px;                       
+}
+
+/* Label styling for form fields */
+.input-group label {
+    display: block;
+    margin-bottom: 5px;               
+    color: white;                      
+    font-weight: 500;                     
+    font-size: 14px;
+}
+
+/* Icon positioning within input groups */
+.input-with-icon {
+    position: relative;                   
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 10px;                          
+    top: 50%;                            
+    transform: translateY(-50%);          
+    color: #808080;                    
+    font-size: 16px;
+    pointer-events: none;                
+    z-index: 1;                        
+}
+
+/* Fallback for old structure */
+.input-group i {
+    position: absolute;
+    left: 10px;                            
+    top: 70%;                             
+    transform: translateY(-50%);           
+    color: #808080;                       
+    font-size: 16px;
+}
+
+/* Enhanced input styling with icon padding */
+.input-group input,
+.input-with-icon input {
+    width: 100%;
+    height: 35px;                         
+    padding-left: 35px;                 
+    padding-right: 12px;                  
+    font-family: Poppins, sans-serif;
+    font-size: 13px;
+    border-radius: 8px;
+    border: 1px solid #014080;            
+    outline: none;                        
+    box-sizing: border-box;
+    color: #000;                           
+    background-color: white;
+}
+
+/* ===== CASCADING DROPDOWN STYLING ===== */
+.input-group select,
+.input-with-icon select {
+    width: 100%;
+    height: 35px;
+    padding-left: 40px;
+    padding-right: 35px;
+    font-family: Poppins, sans-serif;
+    font-size: 13px;
+    border-radius: 8px;
+    border: 1px solid #014080;
+    outline: none;
+    background-color: white;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    
+    /* Custom dropdown arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    
+    cursor: pointer;                    
+}
+
+/* Placeholder styling for select dropdowns */
+.input-group select.placeholder,
+.input-with-icon select.placeholder {
+    color: #808080;                        
+}
+
+/* Active dropdown styling (when option is selected) */
+.input-group select:not(.placeholder),
+.input-with-icon select:not(.placeholder) {
+    color: #000;                           
+}
+
+/* Style the default placeholder option */
+.input-group select option:first-child,
+.input-with-icon select option:first-child {
+    color: #808080;                       
+    font-style: italic;              
+}
+
+/* Style all selectable options */
+.input-group select option:not(:first-child),
+.input-with-icon select option:not(:first-child) {
+    color: #000;                        
+}
+
+/* ===== INPUT PLACEHOLDER STYLING ===== */
+/* Input placeholder text styling */
+input::placeholder {
+    color: #808080;                        
+}
+
+/* ===== DATE INPUT SPECIAL STYLING ===== */
+/* Date input placeholder styling - WebKit browsers only */
+.input-group input[type="date"]::-webkit-datetime-edit-text,
+.input-group input[type="date"]::-webkit-datetime-edit-month-field,
+.input-group input[type="date"]::-webkit-datetime-edit-day-field,
+.input-group input[type="date"]::-webkit-datetime-edit-year-field {
+    color: #808080;                       
+}
+
+/* Date input styling when focused or filled */
+.input-group input[type="date"]:focus::-webkit-datetime-edit-text,
+.input-group input[type="date"]:focus::-webkit-datetime-edit-month-field,
+.input-group input[type="date"]:focus::-webkit-datetime-edit-day-field,
+.input-group input[type="date"]:focus::-webkit-datetime-edit-year-field,
+.input-group input[type="date"]:valid::-webkit-datetime-edit-text,
+.input-group input[type="date"]:valid::-webkit-datetime-edit-month-field,
+.input-group input[type="date"]:valid::-webkit-datetime-edit-day-field,
+.input-group input[type="date"]:valid::-webkit-datetime-edit-year-field {
+    color: #000;                          
+}
+
+/* Custom classes for JavaScript-controlled date styling */
+.input-group input[type="date"].date-placeholder {
+    color: #808080;                     
+}
+
+.input-group input[type="date"]:not(.date-placeholder) {
+    color: #000;                           
+}
+
+/* ===== ERROR STYLING FOR VALIDATION ===== */
+.input-group input.error,
+.input-group select.error,
+.input-with-icon input.error,
+.input-with-icon select.error {
+    border-color: #ff4757 !important;
+    background-color: #ffe8e8;
+}
+
+/* ===== MULTI-STEP PROGRESS INDICATORS ===== */
+/* Container for step indicator dots */
+.step-indicators {
+    display: flex;
+    justify-content: center;               
+    margin-top: 15px;
+    gap: 12px;                          
+}
+
+/* Individual step indicator dot */
+.step {
+    height: 13px;
+    width: 13px;
+    margin: -4px;                         
+    background-color: #bbb;              
+    border-radius: 50%;                  
+    display: inline-block;
+    transition: background-color 0.3s;    
+}
+
+/* Active step indicator styling */
+.step.active {
+    background-color: #014080;            
+}
+
+/* ===== FORM NAVIGATION BUTTONS ===== */
+/* Container for Back and Next buttons */
+.form-navigation {
+    display: flex;
+    justify-content: center;             
+    gap: 18px;                           
+    margin-top: 23px;                   
+}
+
+/* Back and Next button styling */
+#nextBtn, #backBtn {
+    background-color: #014080;           
+    color: white;
+    border: 2px solid transparent;       
+    padding: 7px 15px;
+    cursor: pointer;
+    border-radius: 20px;                  
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;                    
+    font-size: 14px;
+    transition: all 0.3s ease;            
+    outline: none;                        
+    width: 130px;                         
+    margin: 1 auto;                      
+}
+
+
+/* Navigation button hover effects */
+#nextBtn:hover:not(:disabled), #backBtn:hover:not(:disabled) {
+    background-color: #2163a8;           
+    color: #ffffff;
+    border: 2px solid #b3b8ca;           
+    box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.5);  
+    transform: translateY(-2px);          
+}
+
+/* Navigation button active (clicked) effects */
+#nextBtn:active:not(:disabled), #backBtn:active:not(:disabled) {
+    transform: translateY(0);             
+    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.3);  
+}
+
+/* ===== FADE TRANSITION STYLES ===== */
+body.fade-out { opacity: 0; transition: opacity 0.3s ease-out; }
+body { opacity: 1; transition: opacity 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in-on-load { animation: fadeIn 0.3s ease-in; }
+
+/* =============================================== */
+/* ---         CUSTOM ALERT MODAL STYLES         --- */
+/* =============================================== */
+
+/* The dark background that covers the page */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* The white box in the middle */
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+/* Animation for showing the modal */
+.modal-overlay.show {
+    opacity: 1;
+}
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+/* Modal Title ("Validation Error") */
+.modal-content h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #021D44; 
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+/* Container for the error messages */
+#modalMessageContainer {
+    font-family: 'Poppins', sans-serif;
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: left; 
+}
+
+/* Style for each error message */
+#modalMessageContainer p {
+    margin: 0 0 8px 0;
+    padding-left: 10px;
+    border-left: 3px solid #dc3545; 
+}
+
+/* The "OK" button */
+.modal-content button {
+    background-color: #021D44; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.modal-content button:hover {
+    background-color: #04306d; 
+}
+
+/* ================================================= */
+/* === RESPONSIVE STYLES FOR MOBILE STARTS HERE === */
+/* ================================================= */
+
+@media (max-width: 991px) {
+    body {
+        overflow-y: auto; 
+    }
+
+    .brand {
+        left: 50%;
+        transform: translateX(-50%); 
+        top: 20px;
+    }
+
+    .container {
+        flex-direction: column;
+        align-items: center;    
+        height: auto;           
+        padding: 20px;
+    }
+
+    /* --- Sign Up Form Box --- */
+    .form-box {
+        order: 1;
+        position: relative; 
+        transform: none;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: 450px;
+        min-width: unset;
+        margin-top: 100px; 
+        padding: 25px;
+    }
+    
+    /* --- "Already have an account?" Section --- */
+    .form-section {
+        order: 2; 
+        width: 100%;
+        max-width: 450px;
+        padding: 0;
+        margin-top: 40px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .form-title {
+        position: static;
+        font-size: 24px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .welcome-text {
+        position: static;
+        font-size: 16px;
+        text-align: center;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .sign-in-btn {
+        position: static; 
+        margin: 20px auto 0 auto; 
+    }
+
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIP Attendance Tracker</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="user-dashboard.css">
+  </head>
+  <body>
+    <!-- Checkbox to control sidebar visibility on mobile -->
+    <input type="checkbox" id="sidebar-toggle">
+    
+   <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+         <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+       <ul class="sidebar-links">
+    <li><a href="user-dashboard.html" class="active"><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard</span></a></li>
+    <li><a href="user-attendance.html"><span class="material-symbols-outlined">calendar_month</span><span class="link-text">Attendance<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-onlineusers.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+</ul>
+    </aside>
+
+    <!-- Overlay for closing sidebar on mobile -->
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <main class="main-content">
+      <!-- Header -->
+       <div class="header">
+         <div class="header-left">
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1 id="greetingHeader">Hello,</h1>
+         </div>
+        <button class="user-profile" id="profileBtn">
+           <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-details">
+            <h3 id="userName">User Name</h3>
+            <p id="userRole">Role</p>
+          </div>
+         <span class="material-symbols-outlined expand-icon">expand_more</span>
+              <div class="dropdown-menu" id="userDropdown">
+            <a href="user-manageprofile.html" class="dropdown-item">
+              <span class="material-symbols-outlined">person</span>
+              Profile
+            </a>
+            <a href="user-changepass.html" class="dropdown-item">
+              <span class="material-symbols-outlined">settings</span>
+              Change Password
+            </a>
+          <div class="dropdown-divider" style="margin: 0 16px;"></div>
+               <a href="signin.html" id="logoutBtn" class="dropdown-item">
+              <span class="material-symbols-outlined">logout</span>
+              Sign out
+            </a>
+          </div>
+        </button>
+      </div>
+
+     <!-- Dashboard Stats -->
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon blue"><span class="material-symbols-outlined">link</span></div>
+          <div class="stat-info"><h3 id="deductedHours">0</h3><p>Deducted Hours</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><span class="material-symbols-outlined">shopping_bag</span></div>
+          <div class="stat-info"><h3 id="requiredHours">0</h3><p>Required Hours</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><span class="material-symbols-outlined">computer</span></div>
+          <div class="stat-info"><h3 id="renderedHours">0</h3><p>Rendered Hours</p></div>
+        </div>
+      </div>
+
+      <!-- Current Time and Activity Stats -->
+      <div class="current-time-section">
+        <div class="time-card">
+           <div class="day" id="currentDay">DAY</div>
+           <div class="date" id="currentDate">MONTH 00, 0000</div>
+          <div class="current-time" id="currentTime">02:34:27 PM</div>
+          <button class="time-in-btn">TIME IN</button>
+        </div>
+
+        <div class="activity-stats">
+          <div class="activity-card">
+            <div class="activity-icon">
+              <span class="material-symbols-outlined">event_note</span>
+            </div>
+            <div class="activity-info">
+              <h4 id="remainingHours">0</h4>
+              <p>Remaining Hours</p>
+            </div>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-icon">
+              <span class="material-symbols-outlined">info</span>
+            </div>
+            <div class="activity-info">
+             <h4 id="penaltyHours">0</h4>
+              <p>Penalty Hours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="announcements-section">
+        <h2>Announcement</h2>
+        <div id="announcementsList">
+        </div>
+      </div>
+
+      <!-- Request Off Boarding Section -->
+      <div class="request-section">
+        <div class="request-card" id="offboardingCard">
+           <h2 style="text-align: center;">Request<br>Off Boarding</h2>
+           <br>
+        <p class="request-text">YOUR REMAINING<br>HOURS IS NOT<br>YET OVER</p>
+      </div>
+
+        <!-- Progress Section -->
+       <div class="progress-card">
+        <div class="progress-stats">
+            <div class="progress-stat rendered"><h3 id="progressRendered">0</h3><p>Rendered</p></div>
+            <div class="progress-stat"><h3>Attendance<br>Progress</h3></div>
+            <div class="progress-stat remaining"><h3 id="progressRemaining" style="color: #f2324c;">0</h3><p>Remaining</p></div>
+        </div>
+            <div class="progress-circle">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-background" cx="100" cy="100" r="80"></circle>
+                        <circle class="progress-bar" id="progressBar" cx="100" cy="100" r="80"></circle>
+                    </svg>
+                    <div class="progress-text-center" id="progressText">0%</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+      <!-- Custom Alert Modal -->
+  <div id="customAlert" class="modal">
+      <div class="modal-content">
+          <div class="modal-header">
+              <span class="material-symbols-outlined" id="modalIcon">check_circle</span>
+              <h2 id="modalTitle">Success</h2>
+          </div>
+          <div class="modal-body">
+              <p id="modalMessage">Operation completed successfully!</p>
+          </div>
+          <div class="modal-footer">
+              <button class="btn btn-primary" id="modalCloseBtn">OK</button>
+          </div>
+      </div>
+  </div>
+
+    <script src="user-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,406 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* =================================
+   1. General & Root Styles
+   ================================= */
+:root {
+    --primary-color: #021D44;
+    --background-color: #F0F4FF;
+    --sidebar-text: #9197B3;
+    --white-color: #ffffff;
+    --border-color: #E0E0E0;
+    --sidebar-width-collapsed: 85px;
+    --sidebar-width-expanded: 260px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background-color);
+}
+
+#sidebar-toggle {
+    display: none;
+}
+
+/* =================================
+   2. Sidebar & Mobile Navigation
+   ================================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width-expanded);
+    display: flex;
+    flex-direction: column;
+    background: var(--white-color);
+    padding: 25px 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out, width 0.4s ease;
+}
+
+#sidebar-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-header img {
+    width: 42px;
+    border-radius: 50%;
+}
+
+.sidebar-header .logo-text {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 25px;
+}
+
+.sidebar-links {
+    list-style: none;
+    margin-top: 20px;
+    padding-left: 0;
+    height: 100%;
+}
+
+.sidebar-links li a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--sidebar-text);
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap;
+    padding: 12px 10px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+}
+
+.sidebar-links li a:hover,
+.sidebar-links li a.active {
+    color: var(--white-color);
+    background: var(--primary-color);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =================================
+   3. Main Content & Header
+   ================================= */
+.main-content {
+    padding: 20px 15px;
+    margin-left: 0;
+    transition: margin-left 0.4s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hamburger-menu {
+    display: block;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.header h1 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    background: transparent;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-details,
+.expand-icon {
+    display: none;
+}
+ .user-details h3 {
+        font-size: 0.9rem;
+        font-weight: 600; /* This is the key fix */
+        color: var(--primary-color);
+        margin: 0;
+    }
+    
+    .user-details p {
+        font-size: 0.8rem;
+        color: var(--sidebar-text);
+        margin: 0;
+    }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 8px 0;
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9ff;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 16px;
+}
+
+/* =================================
+   4. Developer Cards
+   ================================= */
+.developers-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.leader-row {
+    margin-bottom: 40px;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 220px;
+    height: 300px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:focus-within .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.flip-card-front {
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.flip-card-front img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid var(--primary-color);
+}
+
+.flip-card-front p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.flip-card-front h3 {
+    font-size: 1.1rem;
+    padding: 0 5px;
+    word-break: break-word;
+}
+
+.flip-card-back {
+    background-color: var(--primary-color);
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.flip-card-back h4 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.flip-card-back p {
+    font-size: 0.85rem;
+    margin: 2px 0;
+    word-break: break-all;
+}
+
+.flip-card-back-btn {
+    margin-top: auto;
+    padding: 10px 25px;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.flip-card-back-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* =================================
+   5. Desktop View Adjustments
+   ================================= */
+@media (min-width: 769px) {
+    .sidebar {
+        width: var(--sidebar-width-collapsed);
+        transform: translateX(0);
+    }
+    .sidebar:hover {
+        width: var(--sidebar-width-expanded);
+    }
+    .sidebar:hover .logo-text,
+    .sidebar:hover .link-text {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .sidebar .logo-text,
+    .sidebar .link-text {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-in-out;
+    }
+    .main-content {
+        margin-left: var(--sidebar-width-collapsed);
+        padding: 30px;
+    }
+    body:has(.sidebar:hover) .main-content {
+        margin-left: var(--sidebar-width-expanded);
+    }
+    .hamburger-menu,
+    .sidebar-overlay {
+        display: none;
+    }
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    .user-details,
+    .expand-icon {
+        display: block;
+    }
+     .user-details h3 {
+        font-size: 0.9rem;
+        font-weight: 600; /* This is the key fix */
+        color: var(--primary-color);
+        margin: 0;
+    }
+    
+    .user-details p {
+        font-size: 0.8rem;
+        color: var(--sidebar-text);
+        margin: 0;
+    }
+}

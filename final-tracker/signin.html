@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-ar">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UIP Attendance Tracker</title>
+    <link rel="stylesheet" href="signin.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="brand">
+        <img src="UIP logo.png" alt="Logo" class="brand-logo">
+        <div class="brand-name">UIP Tracker</div>
+    </div>
+    <div class="container" id="container">
+        <div class="form-section">
+            <h2 class="form-title">Welcome Intern!</h2>
+            <div class="welcome-text">If this is your first time, kindly create an account to access the<br> attendance tracker.</div>
+            <button class="sign-up-btn">Sign Up</button><br>
+            <p class="status-text">Already registered? Click here to view your current status.</p>
+            <button class="check-status-btn">Check Status</button>    
+        </div>
+        <div class="form-box">
+            <h2>Sign In</h2>
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                
+                <div class="form-options">
+                    <label class="remember-me"><input type="checkbox"/> Remember me</label>
+                    <a href="forgotpass.html" class="forgot-password">Forgot password?</a>
+                </div>
+                
+                <button type="submit">Sign In</button>
+                <p class="error-message" id="errorMessage"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- STATUS CHECK POPUP (MODAL) -->
+    <div id="statusPopup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <span id="closePopup" class="close-btn">&times;</span>
+            <h2>Check Application Status</h2>
+            <p>Enter the email you used to register to see your current status.</p>
+            <label for="statusEmail">Email</label>
+            <input type="email" id="statusEmail" placeholder="Enter your email address" required>
+            <button id="submitStatus" type="button">Check Status</button>
+            <div id="statusResult" class="status-result-message"></div>
+        </div>
+    </div>
+
+    <script src="signin.js"></script>
+</body>
+</html>

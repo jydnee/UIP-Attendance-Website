@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIP Attendance Tracker</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="user-attendance.css">
+</head>
+<body>
+  <!-- Checkbox to control sidebar visibility on mobile -->
+    <input type="checkbox" id="sidebar-toggle">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+         <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+       <ul class="sidebar-links">
+    <li><a href="user-dashboard.html" ><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-attendance.html"  class="active"><span class="material-symbols-outlined">calendar_month</span><span class="link-text">Attendance</span></a></li>
+    <li><a href="user-onlineusers.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+</ul>
+    </aside>
+
+     <!-- Overlay for closing sidebar on mobile -->
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <main class="main-content">
+      <div class="header">
+        <div class="header-left">
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1>Attendance</h1>
+        </div>
+        <button class="user-profile">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-details">
+            <h3 id="userProfileName">User Name</h3>
+            <p id="userProfileRole">Role</p>
+          </div>
+            <span class="material-symbols-outlined expand-icon" style="color: #9197B3;">expand_more</span>              <div class="dropdown-menu" id="userDropdown">
+            <a href="user-manageprofile.html" class="dropdown-item">
+              <span class="material-symbols-outlined">person</span>
+              Profile
+            </a>
+            <a href="user-changepass.html" class="dropdown-item">
+              <span class="material-symbols-outlined">settings</span>
+              Change Password
+            </a>
+          <div class="dropdown-divider" style="margin: 0 16px;"></div>
+               <a href="signin.html" id="logoutBtn" class="dropdown-item">
+              <span class="material-symbols-outlined">logout</span>
+              Sign out
+            </a>
+          </div>
+        </button>
+      </div>
+
+      <div class="stats-wrapper">
+        <div class="stats-cards">
+          <div class="card">Required Hours <h3 id="requiredHours">0</h3></div>
+          <div class="card">Rendered Hours <h3 id="renderedHours">0</h3></div>
+          <div class="card">Remaining Hours <h3 id="remainingHours">0</h3></div>
+          <div class="card">Deducted Hours <h3 id="deductedHours">0</h3></div>
+        </div>
+      </div>
+
+      <div class="status-message" id="statusMessage"></div>
+
+      <div class="time-section">
+        <div class="time-box"><h1 id="time">00:00:00 PM</h1></div>
+        <div class="date-and-buttons">
+          <p id="date">Loading Date...</p>
+          <div class="time-buttons"><button id="btnToggle" class="btn-toggle" disabled>Loading Status...</button></div>
+        </div>
+      </div>
+      
+       <section class="attendance-history-section">
+            <div class="history-header">
+                <h3>Attendance History</h3>
+                <div class="history-filters">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">All Statuses</option>
+                        <option value="on-time">On Time</option>
+                        <option value="late">Late</option>
+                        <option value="absent">Absent</option>
+                    </select>
+                    <select id="orderFilter" class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                     <input type="text" id="searchFilter" class="filter-search" placeholder="Search by date...">
+                </div>
+            </div>
+            <div class="attendance-grid" id="attendanceGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </section>
+    </main>
+
+     <div id="customAlert" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Alert</h3>
+                <span class="modal-icon material-symbols-outlined" id="modalIcon"></span>
+            </div>
+            <p id="modalMessage">This is a sample message.</p>
+            <button id="modalCloseBtn" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script src="user-attendance.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP Attendance Tracker - Admin</title>
+  
+  <!-- Stylesheets -->
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+  
+  <!-- Link to the single, merged stylesheet -->
+  <link rel="stylesheet" href="admin-developers.css">
+</head>
+<body>
+    <!-- Hidden checkbox to control mobile sidebar -->
+    <input type="checkbox" id="sidebar-toggle">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+        <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-manageuser.html"><span class="material-symbols-outlined">switch_account</span><span class="link-text">Manage Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-onlineuser.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-developers.html"class="active"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Overlay for closing sidebar on mobile -->
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-left">
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1>Developers</h1>
+        </div>
+        
+            <button class="user-profile" id="profileBtn">
+                <div class="user-avatar" id="userAvatar">AD</div>
+                <div class="user-details">
+                    <h3 id="userName">Administrator User</h3>
+                    <p id="userRole">Admin</p>
+                </div>
+                <span class="material-symbols-outlined expand-icon">expand_more</span>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="admin-profile.html" class="dropdown-item"><span class="material-symbols-outlined">person</span> Profile</a>
+                    <a href="admin-changepass.html" class="dropdown-item"><span class="material-symbols-outlined">settings</span> Change Password</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="signin.html" id="logoutBtn" class="dropdown-item"><span class="material-symbols-outlined">logout</span> Sign out</a>
+                </div>
+            </button>
+      </div>
+
+      <!-- Row 1: Team Leader -->
+      <div class="developers-row leader-row">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="developers/Dela Cruz, Danielle.png" alt="Developer">
+              <p>Team Leader</p>
+              <h3>Danielle B. Dela Cruz</h3>
+            </div>
+            <div class="flip-card-back">
+              <h4>More Info</h4>
+              <p>Email:</p>
+              <p>danielledx19@gmail.com</p>
+              <div style="height: 20px;"></div>
+              <a href="https://www.facebook.com/dlcrxx" class="flip-card-back-btn" target="_blank" rel="noopener noreferrer">Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Other Developers -->
+      <div class="developers-row">
+        <!-- Card 1 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="developers/Irish R. Duque.JPG" alt="Developer">
+              <p>Member</p>
+              <h3>Irish R. Duque</h3>
+            </div>
+            <div class="flip-card-back">
+              <h4>More Info</h4>
+              <p>Email:</p>
+              <p>irish.duque200525@gmail.com</p>
+              <div style="height: 24px;"></div>
+              <a href="https://www.facebook.com/share/1B6QP1z5L7/" class="flip-card-back-btn" target="_blank" rel="noopener noreferrer">Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="developers/Jaydine C. Nuval.jpg" alt="Developer">
+              <p>Member</p>
+              <h3>Jaydine C. Nuval</h3>
+            </div>
+            <div class="flip-card-back">
+              <h4>More Info</h4>
+              <p>Email:</p>
+              <p>jaydinenuval@gmail.com</p>
+              <div style="height: 24px;"></div>
+              <a href="https://www.facebook.com/share/194tZdjCQ6/" class="flip-card-back-btn" target="_blank" rel="noopener noreferrer">Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="developers/Sangual, Xzhyross Mc Ler G.jpg" alt="Developer">
+              <p>Member</p>
+              <h3>Xzhyross Mc Ler G. Sangual</h3>
+            </div>
+            <div class="flip-card-back">
+              <h4>More Info</h4>
+              <p>Email:</p>
+              <p> szxhyross@gmail.com</p>
+              <div style="height: 24px;"></div>
+              <a href="https://www.facebook.com/share/17PzqxmxBW/" class="flip-card-back-btn" target="_blank" rel="noopener noreferrer">Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <script src="admin-developers.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIP Attendance Tracker - Admin</title>
+    
+  <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="admin-dashboard.css">
+  </head>
+  <body>
+    <!-- Hidden checkbox to control mobile sidebar -->
+    <input type="checkbox" id="sidebar-toggle">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+        <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="admin-dashboard.html"class="active"><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard</span></a></li>
+        <li><a href="admin-manageuser.html"><span class="material-symbols-outlined">switch_account</span><span class="link-text">Manage Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-onlineuser.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Overlay for closing sidebar on mobile -->
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header Section -->
+      <div class="header">
+        <div class="header-left">
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1>Admin Dashboard</h1>
+        </div>
+        
+        <!-- The user-profile button now has an ID for the JS to find -->
+            <button class="user-profile" id="profileBtn">
+                <div class="user-avatar" id="userAvatar">AD</div>
+                <div class="user-details">
+                    <h3 id="userName">Administrator User</h3>
+                    <p id="userRole">Admin</p>
+                </div>
+                <span class="material-symbols-outlined expand-icon">expand_more</span>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="admin-profile.html" class="dropdown-item"><span class="material-symbols-outlined">person</span> Profile</a>
+                    <a href="admin-changepass.html" class="dropdown-item"><span class="material-symbols-outlined">settings</span> Change Password</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="signin.html" id="logoutBtn" class="dropdown-item"><span class="material-symbols-outlined">logout</span> Sign out</a>
+                </div>
+            </button>
+      </div>
+
+      <!-- Dashboard Statistics -->
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon blue"><span class="material-symbols-outlined">group</span></div>
+          <div class="stat-info"><h3 id="totalUsersStat">0</h3><p>Total Users</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><span class="material-symbols-outlined">school</span></div>
+          <div class="stat-info"><h3 id="totalInternsStat">0</h3><p>Total Interns</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><span class="material-symbols-outlined">corporate_fare</span></div>
+          <div class="stat-info"><h3 id="totalStaffStat">0</h1><p>Total Staff</p></div>
+        </div>
+      </div>
+
+      <!-- Announcements Management Section -->
+      <div class="admin-announcements-section">
+        <h2>Manage Announcements</h2>
+        <form class="announcement-form" id="announcementForm">
+            <input type="hidden" id="announcementId">
+            <input type="text" id="announcementTitle" placeholder="Announcement Title" required>
+            <textarea id="announcementContent" rows="4" placeholder="Announcement Content" required></textarea>
+            <input type="text" id="announcementPostedBy" placeholder="Posted By (e.g., UIP Staff)" required>
+            <input type="date" id="announcementEventDate" required>
+            <select id="announcementStatus" required>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Ended">Ended</option>
+            </select>
+            <div class="form-group" style="margin-top: 10px;">
+                <label for="announcementImage" style="font-weight: 500; font-size: 0.9rem; color: #333;">Event Image (Optional)</label>
+                <input type="file" id="announcementImage" name="eventImage" accept="image/*" style="padding: 8px; border: 1px solid #ddd; border-radius: 8px; width: 100%;">
+                <div id="currentImageDisplay" style="margin-top: 10px;"></div>
+            </div>
+            <button type="submit">Add Announcement</button>
+        </form>
+      </div>
+
+      <!-- Current Announcements List -->
+      <div class="announcements-section">
+        <h2>Current Announcements</h2>
+        <div id="announcementsList">
+          <!-- Announcements will be dynamically loaded here -->
+        </div>
+      </div>
+
+      <!-- Requests Container -->
+      <div class="requests-container">
+        <div class="request-card">
+            <div class="card-header-with-search">
+                <h2>Off-Boarding Requests</h2>
+                <input type="text" id="offboardingSearch" class="search-input" placeholder="Search requests...">
+            </div>
+            <div class="approval-list" id="offboardingList">
+                <!-- Pending users will be loaded here -->
+            </div>
+        </div>
+        <div class="request-card">
+            <div class="card-header-with-search">
+                <h2>Account Approval Requests</h2>
+                <input type="text" id="approvalSearch" class="search-input" placeholder="Search requests...">
+            </div>
+            <div class="approval-list" id="approvalList">
+                <!-- Pending users will be loaded here -->
+            </div>
+        </div>
+      </div>
+    </main>
+    
+  <!-- ======================================================= -->
+  <!-- ===            MODALS FOR NOTIFICATIONS             === -->
+  <!-- ======================================================= -->
+
+  <!-- Modal for Success/Error messages -->
+  <div class="modal-overlay" id="notificationModal">
+      <div class="modal-content" style="max-width: 400px; text-align: center;">
+          <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0;">
+              <h2 id="notificationTitle">Success</h2>
+          </div>
+          <div class="modal-body">
+              <p id="notificationMessage" style="font-size: 1rem; margin-bottom: 20px;">Operation was successful.</p>
+              <button class="btn-save" id="notificationOkBtn" style="width: 100%;">OK</button>
+          </div>
+      </div>
+  </div>
+
+  <!-- Modal for Confirmation (OK/Cancel) -->
+  <div class="modal-overlay" id="confirmModal">
+      <div class="modal-content" style="max-width: 450px; text-align: center;">
+          <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 10px;">
+              <h2 id="confirmTitle">Confirm Action</h2>
+          </div>
+          <div class="modal-body">
+              <p id="confirmMessage" style="font-size: 1rem; margin-bottom: 25px;">Are you sure?</p>
+              <div class="modal-footer" style="justify-content: center; gap: 15px; border-top: none; padding-top: 0;">
+                  <button class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+                  <button class="btn-save" id="confirmOkBtn">OK</button>
+              </div>
+          </div>
+      </div>
+  </div>
+    <!-- Your original script is still connected -->
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

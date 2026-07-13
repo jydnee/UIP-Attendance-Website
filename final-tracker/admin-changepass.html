@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP Attendance Tracker</title>
+  <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+    <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="admin-changepass.css"> 
+</head>
+<body>
+  <!-- Checkbox to control sidebar visibility on mobile -->
+  <input type="checkbox" id="sidebar-toggle">
+
+  <!-- Main sidebar navigation with logo and menu links -->
+   <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+         <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-manageuser.html"><span class="material-symbols-outlined">switch_account</span><span class="link-text">Manage Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-onlineuser.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+      </ul>
+    </aside>
+
+  <!-- Overlay for closing sidebar on mobile -->
+  <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+  <main class="main-content">
+    <!-- Header with page title and user profile dropdown -->
+      <div class="header">
+         <div class="header-left">
+             <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1><i class="fa-solid fa-key circle-icon"></i><span>Change Password</span></h1> 
+         </div>
+            <button class="user-profile" id="profileBtn">
+                <div class="user-avatar" id="userAvatar">AD</div>
+                <div class="user-details">
+                    <h3 id="userName">Administrator User</h3>
+                    <p id="userRole">Admin</p>
+                </div>
+                <span class="material-symbols-outlined expand-icon">expand_more</span>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="admin-profile.html" class="dropdown-item"><span class="material-symbols-outlined">person</span> Profile</a>
+                    <a href="admin-changepass.html" class="dropdown-item"><span class="material-symbols-outlined">settings</span> Change Password</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="signin.html" id="logoutBtn" class="dropdown-item"><span class="material-symbols-outlined">logout</span> Sign out</a>
+                </div>
+            </button> 
+      </div>
+
+    <div class="form-box">
+      <form id="changePasswordForm">
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <div class="input-container">
+            <input type="password" id="currentPassword" placeholder="Enter your current password" />
+            <i class="fas fa-eye toggle-password" data-target="currentPassword"></i>
+          </div>
+          <div class="error-message" id="currentPasswordError"></div>
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <div class="input-container">
+            <input type="password" id="newPassword" placeholder="Enter your new password" />
+            <i class="fas fa-eye toggle-password" data-target="newPassword"></i>
+          </div>
+          <div class="password-requirements">
+            <div class="requirement" id="lengthReq"><i class="fas fa-times"></i><span>At least 8 characters</span></div>
+            <div class="requirement" id="uppercaseReq"><i class="fas fa-times"></i><span>One uppercase letter</span></div>
+            <div class="requirement" id="lowercaseReq"><i class="fas fa-times"></i><span>One lowercase letter</span></div>
+            <div class="requirement" id="numberReq"><i class="fas fa-times"></i><span>One number</span></div>
+            <div class="requirement" id="specialReq"><i class="fas fa-times"></i><span>One special character (@$!%*?&)</span></div>
+          </div>
+          <div class="error-message" id="newPasswordError"></div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <div class="input-container">
+            <input type="password" id="confirmPassword" placeholder="Re-enter your new password" />
+            <i class="fas fa-eye toggle-password" data-target="confirmPassword"></i>
+          </div>
+          <div class="error-message" id="confirmPasswordError"></div>
+          <div class="success-message" id="confirmPasswordSuccess">Passwords match!</div>
+        </div>
+        <button type="submit" id="submitBtn">
+          <i class="fas fa-spinner fa-spin button-loading"></i>
+          <span>Update Password</span>
+        </button>
+      </form>
+    </div>
+  </main>
+  <script src="admin-changepass.js"></script>
+</body>
+</html>

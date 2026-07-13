@@ -1,0 +1,568 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* =================================
+   1. General & Root Styles
+   ================================= */
+:root {
+    --primary-color: #021D44;
+    --background-color: #F0F4FF;
+    --sidebar-text: #9197B3;
+    --white-color: #ffffff;
+    --border-color: #eee;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --sidebar-width-collapsed: 85px;
+    --sidebar-width-expanded: 260px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background-color);
+}
+
+#sidebar-toggle {
+    display: none;
+}
+
+/* =================================
+   2. Sidebar & Mobile Navigation
+   ================================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width-expanded);
+    display: flex;
+    flex-direction: column;
+    background: var(--white-color);
+    padding: 25px 20px;
+    box-shadow: 2px 0 10px var(--shadow-color);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out, width 0.4s ease;
+}
+
+#sidebar-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-header img {
+    width: 42px;
+    border-radius: 50%;
+}
+
+.sidebar-header .logo-text {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 25px;
+}
+
+.sidebar-links {
+    list-style: none;
+    margin-top: 20px;
+    padding-left: 0;
+    height: 100%;
+}
+
+.sidebar-links li a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--sidebar-text);
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap;
+    padding: 12px 10px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+}
+
+.sidebar-links li a:hover,
+.sidebar-links li a.active {
+    color: var(--white-color);
+    background: var(--primary-color);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =================================
+   3. Main Content & Header
+   ================================= */
+.main-content {
+    padding: 20px 15px;
+    margin-left: 0;
+    transition: margin-left 0.4s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hamburger-menu {
+    display: block;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.header h1 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    background: transparent;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-details,
+.expand-icon {
+    display: none;
+}
+ .user-details h3 {
+        font-size: 0.9rem;    /* Sets the correct size */
+        font-weight: 600;     /* Sets the correct, less-bold weight */
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .user-details p {
+        font-size: 0.8rem;
+        color: var(--secondary-color);
+        margin: 0;
+    }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 8px 0;
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9ff;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 16px;
+}
+
+/* =================================
+   4. Calendar & Event Display
+   ================================= */
+.calendar-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.calendar,
+.event-display {
+    background: var(--white-color);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    width: 100%;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.arrow-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    padding: 5px;
+}
+
+.calendar-title {
+    display: flex;
+    gap: 10px;
+}
+
+.picker-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+.dropdown-picker {
+    position: relative;
+}
+
+.picker {
+    display: none;
+    position: absolute;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    padding: 10px;
+    z-index: 10;
+    width: 150px;
+}
+
+.picker.show {
+    display: block;
+}
+
+.picker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.picker-grid button {
+    padding: 8px;
+    border: none;
+    background: #f0f0f0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.picker-grid button:hover {
+    background: #e0e0e0;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.calendar-weekdays div {
+    font-weight: 600;
+    color: var(--sidebar-text);
+    padding: 10px 0;
+    font-size: 0.8rem;
+}
+
+.day {
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    font-size: 0.9rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day.other-month {
+    color: #ccc;
+    cursor: default;
+}
+
+.day:not(.other-month):hover {
+    background-color: #e7f0ff;
+}
+
+.day.today {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.day.has-event {
+    background-color: #0d2e61;
+    color: white;
+    font-weight: bold;
+}
+
+.day.selected {
+    background-color: #3B82F6;
+    color: white;
+}
+
+.event-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    background-color: #3B82F6;
+    border-radius: 50%;
+}
+
+.day.selected .event-dot {
+    background-color: white;
+}
+
+.event-display {
+    overflow-y: auto;
+}
+
+.event-display h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.event-item {
+    background-color: #F0F4FF;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.event-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.event-item p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* =========================================
+ * ANNOUNCEMENTS SECTION STYLES
+ * (Kopyahin mo ang buong block na ito)
+ * ========================================= */
+
+.announcement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.announcement-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.1rem; /* Pwede mong i-adjust ito */
+}
+
+.interest-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.interest-count .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+.announcement-content {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.announcement-footer {
+    text-align: right;
+}
+
+.interested-btn {
+    background-color: #e4e9f7;
+    color: var(--primary-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.interested-btn:hover:not(:disabled) {
+    background-color: #d1d9ec;
+    transform: translateY(-1px);
+}
+
+.interested-btn:disabled {
+    background-color: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.interested-btn .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+/* =================================
+   5. Desktop View Adjustments
+   ================================= */
+@media (min-width: 992px) {
+    .sidebar {
+        width: var(--sidebar-width-collapsed);
+        transform: translateX(0);
+    }
+    .sidebar:hover {
+        width: var(--sidebar-width-expanded);
+    }
+    .sidebar:hover .logo-text,
+    .sidebar:hover .link-text {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .sidebar .logo-text,
+    .sidebar .link-text {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-in-out;
+    }
+    .main-content {
+        margin-left: var(--sidebar-width-collapsed);
+        padding: 30px;
+    }
+    body:has(.sidebar:hover) .main-content {
+        margin-left: var(--sidebar-width-expanded);
+    }
+    .hamburger-menu,
+    .sidebar-overlay {
+        display: none;
+    }
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    .user-details,
+    .expand-icon {
+        display: block;
+    }
+      .user-details h3 {
+        font-size: 0.9rem;
+        font-weight: 600; /* This is the key fix */
+        color: var(--primary-color);
+        margin: 0;
+    }
+    
+    .user-details p {
+        font-size: 0.8rem;
+        color: var(--sidebar-text);
+        margin: 0;
+    }
+    .calendar-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    .calendar {
+        width: 60%;
+        max-width: 600px;
+        flex-shrink: 0;
+    }
+    .event-display {
+        flex-grow: 1;
+        height: 500px;
+    }
+}

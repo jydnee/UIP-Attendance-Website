@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP Attendance Tracker - Admin</title>
+  
+  <!-- Stylesheets -->
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+  
+  <!-- Link to the single, merged stylesheet -->
+  <link rel="stylesheet" href="admin-help.css">
+</head>
+<body>
+    <!-- Hidden checkbox to control mobile sidebar -->
+    <input type="checkbox" id="sidebar-toggle">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+         <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-manageuser.html"><span class="material-symbols-outlined">switch_account</span><span class="link-text">Manage Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-onlineuser.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+        <li><a href="admin-help.html"class="active"><span class="material-symbols-outlined">help</span><span class="link-text">Help</span></a></li>
+        <li><a href="admin-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Overlay for closing sidebar on mobile -->
+    <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="header">
+        <div class="header-left">
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1>Help Management</h1>
+        </div>
+        
+        <button class="user-profile" id="profileBtn">
+          <div class="user-avatar" id="userAvatar">AD</div>
+          <div class="user-details">
+            <h3 id="userName">Administrator User</h3>
+            <p id="userRole">Admin</p>
+          </div>
+          <span class="material-symbols-outlined expand-icon">expand_more</span>
+          <div class="dropdown-menu" id="userDropdown">
+            <a href="admin-profile.html" class="dropdown-item">
+              <span class="material-symbols-outlined">person</span>
+              Profile
+            </a>
+            <a href="admin-changepass.html" class="dropdown-item">
+              <span class="material-symbols-outlined">settings</span>
+              Change Password
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="signin.html" id="logoutBtn" class="dropdown-item">
+              <span class="material-symbols-outlined">logout</span>
+              Sign out
+            </a>
+          </div>
+        </button>
+      </div>
+
+      <!-- Container for the issues log -->
+      <div class="logs-container">
+        <div class="logs-header">
+            <h2>SUBMITTED ISSUES</h2>
+            <div class="table-controls">
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Fixed">Fixed</option>
+                </select>
+                <input type="search" id="reportSearch" placeholder="Search reports...">
+            </div>
+        </div>
+
+        <div class="table-scroll-container">
+            <table id = "issuesTable" class="issues-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Details</th>
+                        <th>Files</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="issuesTableBody">
+                    <!-- Table rows will be dynamically injected here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal for Viewing and Replying to a Report -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Report</h2>
+            </div>
+            <div class="modal-body">
+                <div class="detail-group"><label>TICKET ID</label><div class="detail-content" id="modal-ticket-id"></div></div>
+                <div class="detail-group"><label>USER ID</label><div class="detail-content" id="modal-user-id"></div></div>
+                <div class="detail-group"><label>NAME</label><div class="detail-content" id="modal-user-name"></div></div>
+                <div class="detail-group"><label>SUBJECT</label><div class="detail-content" id="modal-subject"></div></div>
+                <div class="detail-group"><label>DETAILS</label><div class="detail-content" id="modal-details"></div></div>
+                <div class="detail-group"><label>FILES</label><div class="detail-content" id="modal-files"></div></div>
+                <div class="detail-group"><label>REPLY</label><textarea id="modal-reply-textarea" placeholder="Type your reply here..."></textarea></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-back" onclick="closeModal()">BACK</button>
+                <button class="btn btn-reply" id="modal-send-reply-btn">REPLY</button>
+            </div>
+        </div>
+    </div>
+
+     <div class="modal-overlay" id="notificationModal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="modal-header" style="justify-content: center; border: none;">
+                <h2 id="notificationTitle" style="color: #28a745;">Success</h2>
+            </div>
+            <div class="modal-body" style="padding-top: 0;">
+                <p id="notificationMessage" style="font-size: 1rem; margin-bottom: 20px;">Operation was successful.</p>
+                <button class="btn btn-view" id="notificationOkBtn" style="width: 100%;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="admin-help.js"></script>
+</body>
+</html>

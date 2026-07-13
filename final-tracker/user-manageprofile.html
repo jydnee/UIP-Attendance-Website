@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Profile - UIP Attendance Tracker</title>
+  
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+  <!-- Link to the ORIGINAL stylesheet for page-specific content styles -->
+  <link rel="stylesheet" href="user-manageprofile.css">
+</head>
+<body>
+
+  <!-- Hidden checkbox to control mobile sidebar -->
+  <input type="checkbox" id="sidebar-toggle">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="logo" />
+         <span class="logo-text">UIP <br>Tracker</span>
+      </div>
+       <ul class="sidebar-links">
+    <li><a href="user-dashboard.html" ><span class="material-symbols-outlined">dashboard</span><span class="link-text">Dashboard<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-attendance.html"><span class="material-symbols-outlined">calendar_month</span><span class="link-text">Attendance<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-onlineusers.html"><span class="material-symbols-outlined">account_circle</span><span class="link-text">Online Users<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-event.html"><span class="material-symbols-outlined">notifications_active</span><span class="link-text">Event<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-help.html"><span class="material-symbols-outlined">help</span><span class="link-text">Help<span class="chevron">          &gt;</span></span></a></li>
+    <li><a href="user-developers.html"><span class="material-symbols-outlined">deployed_code</span><span class="link-text">Developers<span class="chevron">          &gt;</span></span></a></li>
+</ul>
+    </aside>
+
+  <!-- Overlay for closing sidebar on mobile -->
+  <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <!-- Hamburger Menu for mobile -->
+            <label for="sidebar-toggle" class="hamburger-menu">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            <h1>Manage Profile</h1> 
+        </div>
+
+        <button class="user-profile" id="profileBtn">
+           <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-details">
+                <h3 id="userName">User Name</h3>
+                <p id="userRole">Intern</p>
+            </div>
+            <span class="material-symbols-outlined expand-icon">expand_more</span>
+            <div class="dropdown-menu" id="userDropdown">
+                <a href="user-manageprofile.html" class="dropdown-item">
+                    <span class="material-symbols-outlined">person</span>
+                    Profile
+                </a>
+                <a href="user-changepass.html" class="dropdown-item">
+                    <span class="material-symbols-outlined">settings</span>
+                    Change Password
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="signin.html" id="logoutBtn" class="dropdown-item">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sign out
+                </a>
+            </div>
+        </button>      
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-content">
+      <section class="profile-section">
+        <h2 class="section-title">Intern Profile</h2>
+        <div class="profile-card">
+          <!-- LEFT COLUMN -->
+          <div class="profile-left">
+            <div class="profile-identity">
+                <!-- MODIFICATION START: Profile Picture Upload Functionality -->
+                <div class="profile-picture-container">
+                    <img src="default-avatar.png" alt="Profile Picture" class="profile-picture" id="profilePicturePreview">
+                    <label for="profilePictureInput" class="profile-picture-edit-button">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="profilePictureInput" accept="image/*" style="display: none;">
+                </div>
+                <!-- MODIFICATION END -->
+                <h3 class="profile-name" id="profileName">Loading...</h3>
+                <p class="profile-id" id="profileId">...</p>
+            </div>
+            <div class="profile-required-hours"><div class="info-item"><span class="info-label">REQUIRED HOURS</span><span class="info-value" id="requiredHours">...</span></div></div>
+            <div class="date-group">
+                <div class="info-item"><span class="info-label">START DATE</span><span class="info-value" id="startDate">...</span></div>
+                <span class="pending-status" id="startDatePending"></span><hr>
+                <div class="info-item"><span class="info-label">END DATE</span><span class="info-value" id="endDate">...</span></div>
+                <span class="pending-status" id="endDatePending"></span>
+            </div>
+            <div class="shift-group">
+                <div class="info-item"><span class="info-label">START SHIFT</span><span class="info-value" id="startShift">...</span></div>
+                <span class="pending-status" id="startShiftPending"></span><hr>
+                <div class="info-item"><span class="info-label">END SHIFT</span><span class="info-value" id="endShift">...</span></div>
+                <span class="pending-status" id="endShiftPending"></span>
+            </div>
+          </div>
+          
+          <!-- RIGHT COLUMN -->
+          <div class="profile-right">
+              <div class="details-grid">
+                  <div class="detail-item"><span class="detail-label">Name:</span><span class="detail-value" id="detailName">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Birthdate:</span><span class="detail-value" id="birthdate">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Email:</span><span class="detail-value" id="email">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Mobile No.:</span><span class="detail-value" id="mobileNo">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Company:</span><span class="detail-value" id="company">...</span><span class="pending-status" id="companyPending"></span><hr></div>                  
+                  <div class="detail-item"><span class="detail-label">Duty Schedule:</span><span class="detail-value" id="dutySchedule">...</span><span class="pending-status" id="dutySchedulePending"></span><hr></div>                  
+                  <div class="detail-item"><span class="detail-label">University:</span><span class="detail-value" id="university">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Address:</span><span class="detail-value" id="address">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">Skills:</span><span class="detail-value" id="detailSkills">...</span><hr></div>
+                  <div class="detail-item"><span class="detail-label">G-Drive:</span><a href="#" class="gdrive-link" id="gdriveLink" target="_blank">G-Drive LINK</a><hr></div>
+                  <div class="detail-item">
+                      <span class="detail-label">Resume:</span>
+                      <a href="#" class="gdrive-link" id="viewResumeBtn" target="_blank" style="display: none;">View Resume (PDF)</a>
+                      <span class="detail-value" id="noResumeText">No resume uploaded.</span><hr>
+                  </div>
+              </div>
+              <div class="profile-actions">
+                  <button class="btn btn-primary" id="editBtn">EDIT PROFILE</button>
+                  <button class="btn btn-secondary" id="changePassBtn" onclick="window.location.href='user-changepass.html'">CHANGE PASSWORD</button>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export Table -->
+      <section class="data-table-section">
+          <div class="table-header"><h2 class="section-title">EXPORT MY PROFILE INFORMATION</h2></div>
+          <table id="profileInfoTable">
+              <thead><tr><th>User ID</th><th>Name</th><th>Address</th><th>Skills</th><th>Email</th><th>Phone No.</th><th>Company</th><th>Resume File</th></tr></thead>
+              <tbody><tr><td id="exportUserId">...</td><td id="exportName">...</td><td id="exportAddress">...</td><td id="exportSkills">...</td><td id="exportEmail">...</td><td id="exportPhone">...</td><td id="exportCompany">...</td><td id="exportResume">...</td></tr></tbody>
+          </table>
+          <div class="table-footer">
+              <span>Showing 1 to 1 of 1 entries</span>
+              <button class="btn btn-export" id="exportProfileBtn">Export as CSV</button>
+          </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Profile Information</h2><span class="close" id="closeModalBtn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="editProfileForm" novalidate>
+                <!-- Form content is unchanged -->
+                <div class="edit-section">
+                    <h3>Personal Details</h3>
+                    <div class="edit-grid">
+                         <div class="edit-field"><label for="editProfileName">Full Name:</label><input type="text" id="editProfileName" name="profileName" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editBirthdate">Birthdate:</label><input type="date" id="editBirthdate" name="birthdate" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editEmail">Email:</label><input type="email" id="editEmail" name="email" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editMobileNo">Mobile No.:</label><input type="tel" id="editMobileNo" name="mobileNo" placeholder="09xxxxxxxxx" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editUniversity">University:</label><input type="text" id="editUniversity" name="university" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editAddress">Address:</label><textarea id="editAddress" name="address" rows="2" required></textarea><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editSkills">Skills:</label><textarea id="editSkills" name="skills" rows="2" required placeholder="e.g., HTML, CSS, JavaScript"></textarea><span class="error-message"></span></div>
+                        <div class="edit-field full-width"><label for="editGdriveLink">G-Drive Link: (Optional)</label><input type="url" id="editGdriveLink" name="gdriveLink"><span class="error-message"></span></div>
+                        <div class="edit-field full-width"><label for="editResumeFile">Upload New Resume (PDF only):</label><input type="file" id="editResumeFile" name="resumeFile" accept=".pdf"><span class="current-file-info" id="currentFileName"></span></div>
+                    </div>
+                </div>
+                <div class="edit-section">
+                    <h3>Company & Schedule Information</h3>
+                    <div class="edit-grid">
+                        <div class="edit-field"><label for="editCompany">Company:</label><select id="editCompany" name="company" required><option value="Anafara Corporation">Anafara Corporation</option><option value="Aureal">Aureal</option><option value="Melham Constructions Corporation">Melham Constructions Corporation</option><option value="VisVis Travel & Tours">VisVis Travel & Tours</option></select><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editDutySchedule">Duty Schedule:</label><select id="editDutySchedule" name="dutySchedule" required> <option value="M-F">Monday - Friday</option><option value="MWF">Monday, Wednesday, Friday</option><option value="T-TH">Tuesday, Thursday</option></select><span class="error-message"></span></div> <div class="edit-field"><label for="editStartDate">Start Date:</label><input type="date" id="editStartDate" name="startDate" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editEndDate">End Date:</label><input type="date" id="editEndDate" name="endDate" required><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editStartShift">Start Shift:</label><select id="editStartShift" name="startShift" required><option value="" disabled selected>Select a shift</option><option value="08:00">08:00 AM</option><option value="09:00">09:00 AM</option><option value="15:00">03:00 PM</option></select><span class="error-message"></span></div>
+                        <div class="edit-field"><label for="editEndShift">End Shift:</label><input type="text" id="editEndShift" name="endShift" required readonly style="background-color: #e9ecef; cursor: not-allowed;"><span class="error-message"></span></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+  
+<script src="user-manageprofile.js"></script>
+</body>
+</html>

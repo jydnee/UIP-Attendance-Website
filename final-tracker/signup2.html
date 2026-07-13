@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UIP Attendance Tracker</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="signup2.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+    <!-- Brand Logo and Title Section -->
+    <div class="brand">
+        <img src="UIP logo.png" alt="Logo" class="brand-logo" />
+        <div class="brand-name">UIP Tracker</div>
+    </div>
+
+    <!-- Main Registration Container -->
+    <div class="container" id="container">
+        <!-- Left Side: Sign In Redirect Section -->
+        <div class="form-section">
+            <h2 class="form-title">Already have an account?</h2>
+            <div class="welcome-text">Sign in here to continue</div>
+            <button class="sign-in-btn">Sign In</button><br />
+        </div>
+
+        <!-- Right Side: Multi-Step Sign Up Form -->
+        <div class="form-box">
+            <h2>Sign Up</h2>
+            <div class="multi-step-form">
+                <form id="applicationForm">
+                    <!-- Step 3: Complete Address Information -->
+                    <div class="form-step">
+                        
+                        <!-- Province Dropdown (Dynamic Loading) -->
+                        <div class="input-group">
+                            <label>Province:</label>
+                            <div class="input-with-icon">
+                                <select id="province">
+                                    <option value="">-- Select Province --</option>
+                                </select>
+                                <i class="fas fa-map-marker-alt icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- City/Municipality Dropdown (Dependent on Province) -->
+                        <div class="input-group">
+                            <label for="city">City/Municipality:</label>
+                            <div class="input-with-icon">
+                                <select id="city" disabled>
+                                    <option value="">-- Select City/Municipality --</option>
+                                </select>
+                                <i class="fas fa-city icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Barangay Dropdown (Dependent on City) -->
+                        <div class="input-group">
+                            <label for="barangay">Barangay:</label>
+                            <div class="input-with-icon">
+                                <select id="barangay" disabled>
+                                    <option value="">-- Select Barangay --</option>
+                                </select>
+                                <i class="fas fa-home icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Street Address Text Input (Manual Entry) -->
+                        <div class="input-group">
+                            <label for="street">Street:</label>
+                            <div class="input-with-icon">
+                                <input type="text" id="street" name="street" placeholder="Enter your street" required pattern="[A-Za-z0-9\s.,#-]{3,50}" maxlength="50" />
+                                <i class="fas fa-road icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Step Progress Indicators (Step 3 of 6) -->
+                    <div class="step-indicators">
+                        <span class="step"></span>
+                        <span class="step"></span>
+                        <span class="step active"></span>
+                        <span class="step"></span>
+                        <span class="step"></span>
+                        <span class="step"></span>
+                    </div>
+
+                    <!-- Form Navigation Controls -->
+                    <div class="form-navigation">
+                        <button id="backBtn" type="button">Back</button>
+                        <button id="nextBtn" type="button">Next</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<!-- =============================================== -->
+<!-- ===         CUSTOM ALERT MODAL              === -->
+<!-- =============================================== -->
+<div class="modal-overlay" id="customAlertModal" style="display: none;">
+    <div class="modal-content">
+        <h2 id="modalTitle">Validation Error</h2>
+        <div id="modalMessageContainer">
+            <!-- Error messages will be inserted here by JavaScript -->
+        </div>
+        <button id="modalOkBtn">OK</button>
+    </div>
+</div>
+
+    <!-- External JavaScript File for Address Logic -->
+    <script src="signup2.js"></script>
+</body>
+</html>

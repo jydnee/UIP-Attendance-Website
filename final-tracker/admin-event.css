@@ -1,0 +1,632 @@
+/* ======================================================= */
+/* ---        ADMIN SECTION MERGED STYLESHEET          --- */
+/* ======================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ========================================
+   1. ROOT, GENERAL, & MOBILE BASE STYLES
+   ======================================== */
+
+:root {
+    --primary-color: #021D44;
+    --secondary-color: #9197B3;
+    --background-color: #F0F4FF;
+    --white-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --sidebar-width-collapsed: 85px;
+    --sidebar-width-expanded: 260px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background-color);
+}
+
+#sidebar-toggle {
+    display: none;
+}
+
+/* --- Mobile Sidebar (Hidden by default) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width-expanded);
+    display: flex;
+    flex-direction: column;
+    background: var(--white-color);
+    padding: 25px 20px;
+    box-shadow: 2px 0 10px var(--shadow-color);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out, width 0.4s ease;
+}
+
+#sidebar-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-header img {
+    width: 42px;
+    border-radius: 50%;
+}
+
+.sidebar-header .logo-text {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 25px;
+}
+
+.sidebar-links {
+    list-style: none;
+    margin-top: 20px;
+    padding-left: 0;
+    height: 100%;
+}
+
+.sidebar-links li a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    font-size: 1rem;
+    white-space: nowrap;
+    padding: 12px 10px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    border-radius: 6px;
+}
+
+.sidebar-links li a:hover,
+.sidebar-links li a.active {
+    color: var(--white-color);
+    background: var(--primary-color);
+}
+
+.sidebar .link-text {
+    white-space: nowrap;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --- Mobile Main Content & Header --- */
+.main-content {
+    padding: 20px 15px;
+    margin-left: 0;
+    transition: margin-left 0.4s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hamburger-menu {
+    display: block;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.header h1 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    background: transparent;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-details,
+.expand-icon {
+    display: none;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 8px 0;
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9ff;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 4px 16px;
+}
+
+/* ========================================
+   2. EVENT PAGE SPECIFIC STYLES
+   ======================================== */
+
+.admin-panel {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 25px;
+}
+
+.event-form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.event-form-card h2 {
+    color: #021D44;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #021D44;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #021D44;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: #021D44;
+    color: white;
+}
+.btn-primary:hover {
+    background: #003887;
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+.btn-secondary:hover {
+    background: #5a6268;
+}
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+.btn-danger:hover {
+    background: #c82333;
+}
+.btn-edit {
+    background: #021D44;
+    color: white;
+    padding: 8px 16px;
+    font-size: 12px;
+}
+.btn-edit:hover {
+    background: #003887;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column; 
+    gap: 10px;
+}
+.form-actions .btn {
+    width: 100%;
+    margin-right: 0;
+}
+
+.events-list-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    min-height: 400px;
+    overflow-y: auto;
+}
+
+.events-list-card h2 {
+    color: #021D44;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.event-item {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #f8f9ff;
+    transition: all 0.3s ease;
+}
+
+.event-item:hover {
+    border-color: #021D44;
+    transform: translateY(-2px);
+}
+
+.event-item h3 {
+    color: #021D44;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.event-date {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.event-description {
+    color: #495057;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.event-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.event-item-image {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+.announcement-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.announcement-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.interest-display {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    background-color: #f0f2f5;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.interest-display .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+ .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: none; /* Hidden by default */
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    .modal-overlay.show {
+        display: flex; /* Show when needed */
+    }
+    .modal-content {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+    }
+    .modal-header {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 15px;
+    }
+    .modal-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #333;
+    }
+    .modal-body p {
+        font-size: 1rem;
+        margin-bottom: 25px;
+        color: #555;
+    }
+    .modal-footer {
+        display: flex;
+        justify-content: space-around;
+        gap: 15px; /* Adds space between buttons */
+    }
+    .modal-footer button {
+        flex: 1; /* Makes buttons take equal width */
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.2s;
+    }
+    .btn-danger {
+        background-color: #d9534f;
+        color: white;
+    }
+    .btn-danger:hover {
+        background-color: #c9302c;
+    }
+    .btn-secondary {
+        background-color: #f0f0f0;
+        color: #333;
+        border: 1px solid #ccc;
+    }
+    .btn-secondary:hover {
+        background-color: #e0e0e0;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+/* ======================================================= */
+/* ---      3. ANIMATIONS & RESPONSIVE MEDIA QUERIES     --- */
+/* ======================================================= */
+
+/* --- Tablet Styles (min-width: 769px) --- */
+@media (min-width: 769px) {
+    .main-content {
+        padding: 30px;
+    }
+    .header {
+        flex-direction: row;
+        align-items: center;
+    }
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    .form-actions {
+        flex-direction: row;
+    }
+    .form-actions .btn {
+        width: auto;
+    }
+    .admin-panel {
+        gap: 30px;
+    }
+    .event-form-card, .events-list-card {
+        padding: 25px;
+    }
+    .event-item-image {
+        max-height: 200px;
+    }
+}
+
+/* --- Larger Tablet/Small Desktop Styles (min-width: 992px) --- */
+@media (min-width: 992px) {
+    .admin-panel {
+        grid-template-columns: 1fr 2fr;
+        height: calc(100vh - 150px);
+    }
+    .events-list-card {
+        height: 100%;
+    }
+    .event-item-image {
+        max-height: 250px;
+    }
+}
+
+
+/* --- Desktop Styles (min-width: 1024px) --- */
+@media (min-width: 1024px) {
+    .sidebar {
+        width: var(--sidebar-width-collapsed);
+        transform: translateX(0);
+    }
+    .sidebar:hover {
+        width: var(--sidebar-width-expanded);
+    }
+    .sidebar .logo-text,
+    .sidebar .link-text {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease-in-out;
+    }
+    .sidebar:hover .logo-text,
+    .sidebar:hover .link-text {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .main-content {
+        margin-left: var(--sidebar-width-collapsed);
+    }
+    body:has(.sidebar:hover) .main-content {
+        margin-left: var(--sidebar-width-expanded);
+    }
+    .hamburger-menu,
+    .sidebar-overlay {
+        display: none;
+    }
+    .user-details,
+    .expand-icon {
+        display: block;
+    }
+    .user-details h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin: 0;
+        color: var(--primary-color);
+    }
+    .user-details p {
+        font-size: 0.8rem;
+        margin: 0;
+        color: var(--secondary-color);
+    }
+}
